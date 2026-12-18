@@ -4,18 +4,18 @@ layout: homepage
 
 ## About Me
 
-I am a second-year DPhil student in the Torr Vision Group at the University of Oxford, supervised by Dr. Adel Bibi and Prof. Philip Torr. My research is generously funded by Epic Games. Before Oxford, I received my B.Eng. in Computer Science and Engineering from The Chinese University of Hong Kong, Shenzhen, where I was advised by Prof. Baoyuan Wu. I also spent a wonderful year as a visiting student at Oxford in 2023–2024, working closely with Dr. Qian Xie. My research interests lie broadly in AI safety and building AI scientists.
+I am a second-year DPhil student in the Torr Vision Group at the University of Oxford, supervised by Dr. Adel Bibi and Prof. Philip Torr. My research is generously funded by Epic Games. Before Oxford, I received my B.Eng. in Computer Science and Engineering from The Chinese University of Hong Kong, Shenzhen, where I was advised by Prof. Baoyuan Wu. I also spent a wonderful year as a visiting student at Oxford in 2023–2024, working closely with Dr. Qian Xie. My research interests lie broadly in AI safety and building trustworthy AI scientists.
 
 ## Research Interests
 
-- **AI Safety:** human red-teaming, automated red-teaming, and building defenses
-- **AI Scientist:** automated research and automated peer review
+- **AI Safety:** human red-teaming, automated red-teaming, and building guardrails
+- **Trustworthy AI Scientist:** evaluating trustworthiness of frontier models in scientific discovery
 
 ## News
 
 <div class="news-scroll" markdown="1">
 
-- **[Dec. 2026]** 2 papers about activation-based monitoring are accepted to ICLR2027.
+- **[Dec. 2026]** Two papers about activation-based safety monitoring are accepted to ICLR 2027.
 - **[Oct. 2026]** I passed the transfer of status exam at Oxford. 
 - **[Sept. 2026]** Our paper about cross-modal attack transfer is accepted to NeurIPS 2026.  
 - **[Jan. 2026]** I receive a research grant of ~ £10,000 from Christ Church College together with Dr. Jialin Yu to investigate the safety of voice agents.   
