@@ -97,14 +97,10 @@
   var tocLinks = {};
 
   if (tocList && headings.length) {
-    headings.forEach(function (h, i) {
+    headings.forEach(function (h) {
       var li = document.createElement("li");
       var a = document.createElement("a");
       a.href = "#" + h.id;
-      var num = document.createElement("span");
-      num.className = "num";
-      num.textContent = (i + 1 < 10 ? "0" : "") + (i + 1);
-      a.appendChild(num);
       a.appendChild(document.createTextNode(h.textContent.trim()));
       li.appendChild(a);
       tocList.appendChild(li);
