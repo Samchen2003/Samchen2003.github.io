@@ -430,33 +430,25 @@ img { max-width: 100%; }
   letter-spacing: -0.01em;
 }
 
-/* News → timeline (JS shows the latest few, with a "show all" toggle) */
-.news-scroll { position: relative; }
-.news-scroll li[hidden] { display: none; }
+/* Scroll windows (News, Publications). JS sizes each one to show its latest
+   N items (data-visible) plus a faded peek of the next. */
+.scroll-window {
+  position: relative;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+.scroll-window::-webkit-scrollbar { width: 6px; }
+.scroll-window::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 3px; }
+.scroll-window:hover { scrollbar-color: var(--ink-mute) transparent; }
+.scroll-window:hover::-webkit-scrollbar-thumb { background: var(--ink-mute); }
+.scroll-window.can-scroll:not(.at-end) {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), transparent);
+          mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), transparent);
+}
 
-.news-more {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 10px 0 0 22px;
-  padding: 5px 12px;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ink-soft);
-  font: 500 0.7rem/1.4 var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: color 0.2s, border-color 0.2s, background 0.2s;
-}
-.news-more:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
-.news-more i { font-size: 0.65rem; transition: transform 0.25s; }
-.news-more[aria-expanded="true"] i { transform: rotate(180deg); }
+/* News → timeline */
+.news-scroll { max-height: 22rem; padding-right: 8px; }   /* JS refines max-height */
 
 .news-scroll ul {
   position: relative;
@@ -475,7 +467,7 @@ img { max-width: 100%; }
   position: relative;
   margin: 0;
   padding: 7px 0 7px calc(6.6rem + 0.26em);
-  text-indent: -6.6rem;
+  text-indent: calc(-6.6rem - 0.26em);
   font-size: 0.95rem;
   line-height: 1.6;
 }
@@ -513,6 +505,13 @@ img { max-width: 100%; }
 /* ---------- Publications ---------- */
 
 .pubs { display: grid; gap: 22px; margin-top: 8px; }
+.pubs.scroll-window {
+  max-height: 56rem;              /* JS refines max-height */
+  /* room for card shadows / hover lift inside the scroll area */
+  padding: 6px 14px 6px 6px;
+  margin-left: -6px;
+  margin-right: -14px;
+}
 
 .pub {
   display: grid;
@@ -778,6 +777,5 @@ img { max-width: 100%; }
   .page { display: block; padding: 0; }
   .sidebar { position: static; }
   .pub, #research-interests + ul li, .services { box-shadow: none; }
-  .news-scroll li[hidden] { display: list-item; }
-  .news-more { display: none; }
+  .scroll-window { max-height: none !important; overflow: visible; -webkit-mask-image: none !important; mask-image: none !important; }
 }

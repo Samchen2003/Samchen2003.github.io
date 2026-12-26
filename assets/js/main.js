@@ -42,30 +42,46 @@
     el.textContent = el.textContent.replace(/^\s*\[\s*/, "").replace(/\s*\]\s*$/, "");
   });
 
-  /* ---------- News: show only the latest few ---------- */
-  content.querySelectorAll(".news-scroll").forEach(function (box) {
+  /* ---------- Scroll windows: show the latest N items ---------- */
+  var PEEK = 28; // px of the next item left visible (faded) as a "more below" cue
+  var windows = Array.prototype.slice.call(content.querySelectorAll(".scroll-window[data-visible]"));
+
+  function windowItems(box) {
+    return box.querySelectorAll(":scope > ul > li, :scope > .pub");
+  }
+
+  function updateEdge(box) {
+    var canScroll = box.scrollHeight > box.clientHeight + 2;
+    box.classList.toggle("can-scroll", canScroll);
+    box.classList.toggle("at-end", box.scrollTop + box.clientHeight >= box.scrollHeight - 2);
+  }
+
+  function sizeWindow(box) {
     var limit = parseInt(box.getAttribute("data-visible"), 10) || 5;
-    var items = box.querySelectorAll("li");
-    if (items.length <= limit) return;
-    var list = items[0].parentElement;
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "news-more";
-    btn.setAttribute("aria-expanded", "false");
-    function render(expanded) {
-      for (var i = limit; i < items.length; i++) items[i].hidden = !expanded;
-      btn.setAttribute("aria-expanded", expanded ? "true" : "false");
-      btn.innerHTML = (expanded ? "Show less" : "Show all news (" + items.length + ")") +
-        ' <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>';
+    var items = windowItems(box);
+    if (items.length <= limit) {
+      box.style.maxHeight = "none";
+    } else {
+      var boxTop = box.getBoundingClientRect().top - box.scrollTop;
+      var nextTop = items[limit].getBoundingClientRect().top;
+      var h = nextTop - boxTop + PEEK;
+      // On small screens never let a window be taller than most of the viewport.
+      if (window.innerWidth <= 620) h = Math.min(h, window.innerHeight * 0.8);
+      box.style.maxHeight = Math.ceil(h) + "px";
     }
-    btn.addEventListener("click", function () {
-      var expanded = btn.getAttribute("aria-expanded") !== "true";
-      render(expanded);
-      if (!expanded) list.scrollIntoView({ block: "nearest" });
-    });
-    list.parentNode.insertBefore(btn, list.nextSibling);
-    render(false);
+    updateEdge(box);
+  }
+
+  function sizeAll() { windows.forEach(sizeWindow); }
+
+  windows.forEach(function (box) {
+    box.setAttribute("tabindex", "0"); // keyboard scrollable
+    box.addEventListener("scroll", function () { updateEdge(box); }, { passive: true });
   });
+  sizeAll();
+  window.addEventListener("resize", sizeAll);
+  window.addEventListener("load", sizeAll);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeAll);
 
   /* ---------- Research cards: drop trailing colon in labels ---------- */
   var ri = document.getElementById("research-interests");
@@ -123,7 +139,7 @@
   /* ---------- Reveal on scroll ---------- */
   if ("IntersectionObserver" in window) {
     var targets = content.querySelectorAll(
-      ".content > h2, .content > p, .content > ul, .news-scroll, .pub, .services"
+      ".content > h2, .content > p, .content > ul, .news-scroll, .pubs, .services"
     );
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {

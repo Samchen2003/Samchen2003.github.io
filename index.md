@@ -13,7 +13,7 @@ I am a second-year DPhil student in the Torr Vision Group at the University of O
 
 ## News
 
-<div class="news-scroll" data-visible="5" markdown="1">
+<div class="news-scroll scroll-window" data-visible="5" markdown="1">
 
 - **[Dec. 2026]** Two papers about activation-based safety monitoring are accepted to ICLR 2027.
 - **[Oct. 2026]** I passed the transfer of status exam at Oxford. 

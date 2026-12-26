@@ -1,6 +1,6 @@
 ## Publications
 
-<div class="pubs">
+<div class="pubs scroll-window" data-visible="3">
 {%- for link in site.data.publications.main %}
 {%- assign primary = link.pdf | default: link.page | default: link.code %}
 <article class="pub">
