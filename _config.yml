@@ -38,6 +38,9 @@ enable_footnote: true
 auto_dark_mode: true
 
 
+# 水豚噜噜 mascot that wanders along the bottom of the page (desktop only)
+capybara: true
+
 # Google Analytics ID (GA4, e.g. G-XXXXXXXXXX)
 # Uncomment and set your own ID if you want analytics.
 # google_analytics: G-XXXXXXXXXX
