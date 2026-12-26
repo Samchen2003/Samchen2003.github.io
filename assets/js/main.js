@@ -42,6 +42,31 @@
     el.textContent = el.textContent.replace(/^\s*\[\s*/, "").replace(/\s*\]\s*$/, "");
   });
 
+  /* ---------- News: show only the latest few ---------- */
+  content.querySelectorAll(".news-scroll").forEach(function (box) {
+    var limit = parseInt(box.getAttribute("data-visible"), 10) || 5;
+    var items = box.querySelectorAll("li");
+    if (items.length <= limit) return;
+    var list = items[0].parentElement;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "news-more";
+    btn.setAttribute("aria-expanded", "false");
+    function render(expanded) {
+      for (var i = limit; i < items.length; i++) items[i].hidden = !expanded;
+      btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+      btn.innerHTML = (expanded ? "Show less" : "Show all news (" + items.length + ")") +
+        ' <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>';
+    }
+    btn.addEventListener("click", function () {
+      var expanded = btn.getAttribute("aria-expanded") !== "true";
+      render(expanded);
+      if (!expanded) list.scrollIntoView({ block: "nearest" });
+    });
+    list.parentNode.insertBefore(btn, list.nextSibling);
+    render(false);
+  });
+
   /* ---------- Research cards: drop trailing colon in labels ---------- */
   var ri = document.getElementById("research-interests");
   if (ri && ri.nextElementSibling) {

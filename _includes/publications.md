@@ -5,8 +5,11 @@
 {%- assign primary = link.pdf | default: link.page | default: link.code %}
 <article class="pub">
   {%- if link.image %}
+  {%- assign img_stem = link.image | split: '/' | last | split: '.' | pop | join: '.' %}
+  {%- assign thumb_path = '/assets/img/thumbs/' | append: img_stem | append: '.webp' %}
+  {%- assign thumb = site.static_files | where: 'path', thumb_path | first %}
   <a class="pub-figure" href="{{ primary }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-    <img src="{{ link.image }}" alt="" loading="lazy" decoding="async">
+    <img src="{% if thumb %}{{ thumb_path | relative_url }}{% else %}{{ link.image }}{% endif %}" alt="" loading="lazy" decoding="async">
   </a>
   {%- endif %}
   <div class="pub-body">

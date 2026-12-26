@@ -53,8 +53,11 @@
     <div class="page">
       <aside class="sidebar">
         {%- if site.avatar %}
+        {%- assign avatar_stem = site.avatar | split: '/' | last | split: '.' | pop | join: '.' %}
+        {%- assign avatar_thumb_path = '/assets/img/thumbs/' | append: avatar_stem | append: '.webp' %}
+        {%- assign avatar_thumb = site.static_files | where: 'path', avatar_thumb_path | first %}
         <figure class="portrait">
-          <img src="{{ site.avatar }}" alt="Portrait of {{ site.title }}">
+          <img src="{% if avatar_thumb %}{{ avatar_thumb_path | relative_url }}{% else %}{{ site.avatar }}{% endif %}" alt="Portrait of {{ site.title }}" fetchpriority="high" decoding="async">
         </figure>
         {%- endif %}
 
