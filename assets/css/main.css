@@ -1,6 +1,6 @@
 /* ==========================================================================
    Yupeng Chen — personal site
-   Warm paper + Oxford ink + safety-orange accent. Light / dark themes.
+   Warm paper + Oxford blue ink and accent. Light / dark themes.
    ========================================================================== */
 
 :root {
@@ -11,11 +11,11 @@
   --ink-soft: #444a58;
   --ink-mute: #7b7f8a;
   --rule: #e0d9ca;
-  --brand: #0b2a55;          /* Oxford blue */
-  --accent: #d9481c;         /* safety orange */
-  --accent-soft: rgba(217, 72, 28, 0.13);
+  --brand: #002147;          /* Oxford blue */
+  --accent: #002147;         /* Oxford blue */
+  --accent-soft: rgba(0, 33, 71, 0.10);
   --dot: rgba(11, 42, 85, 0.07);
-  --glow: rgba(217, 72, 28, 0.10);
+  --glow: rgba(0, 33, 71, 0.07);
   --plate: #ffffff;
   --shadow: 0 1px 2px rgba(23, 27, 38, 0.04), 0 8px 24px -12px rgba(23, 27, 38, 0.18);
   --shadow-lift: 0 2px 4px rgba(23, 27, 38, 0.05), 0 18px 40px -16px rgba(23, 27, 38, 0.28);
@@ -37,10 +37,10 @@
   --ink-mute: #8b8880;
   --rule: #272c37;
   --brand: #a9c4f7;
-  --accent: #ff7d4a;
-  --accent-soft: rgba(255, 125, 74, 0.16);
+  --accent: #8fb3ea;
+  --accent-soft: rgba(143, 179, 234, 0.16);
   --dot: rgba(169, 196, 247, 0.06);
-  --glow: rgba(255, 125, 74, 0.08);
+  --glow: rgba(90, 130, 200, 0.08);
   --plate: #f4f1ea;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
   --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.3), 0 18px 40px -16px rgba(0, 0, 0, 0.75);
@@ -57,10 +57,10 @@
     --ink-mute: #8b8880;
     --rule: #272c37;
     --brand: #a9c4f7;
-    --accent: #ff7d4a;
-    --accent-soft: rgba(255, 125, 74, 0.16);
+    --accent: #8fb3ea;
+    --accent-soft: rgba(143, 179, 234, 0.16);
     --dot: rgba(169, 196, 247, 0.06);
-    --glow: rgba(255, 125, 74, 0.08);
+    --glow: rgba(90, 130, 200, 0.08);
     --plate: #f4f1ea;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
     --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.3), 0 18px 40px -16px rgba(0, 0, 0, 0.75);
@@ -94,7 +94,7 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-::selection { background: var(--accent); color: #fff; }
+::selection { background: var(--accent); color: var(--bg); }
 
 a {
   color: var(--brand);
@@ -580,18 +580,18 @@ img { max-width: 100%; }
 }
 .venue[data-venue="iclr"]    { --venue: #1d6a86; }
 .venue[data-venue="neurips"] { --venue: #5b3aa8; }
-.venue[data-venue="aaai"]    { --venue: #a9432a; }
+.venue[data-venue="aaai"]    { --venue: #6b3a5c; }
 .venue[data-venue="icml"]    { --venue: #2f6b3a; }
 .venue[data-venue="cvpr"]    { --venue: #1f4f9a; }
 :root[data-theme="dark"] .venue[data-venue="iclr"]    { --venue: #7fc6de; }
 :root[data-theme="dark"] .venue[data-venue="neurips"] { --venue: #b9a2f2; }
-:root[data-theme="dark"] .venue[data-venue="aaai"]    { --venue: #f2a08a; }
+:root[data-theme="dark"] .venue[data-venue="aaai"]    { --venue: #e2aed0; }
 :root[data-theme="dark"] .venue[data-venue="icml"]    { --venue: #9ad3a5; }
 :root[data-theme="dark"] .venue[data-venue="cvpr"]    { --venue: #9cbcf2; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .venue[data-venue="iclr"]    { --venue: #7fc6de; }
   :root:not([data-theme="light"]) .venue[data-venue="neurips"] { --venue: #b9a2f2; }
-  :root:not([data-theme="light"]) .venue[data-venue="aaai"]    { --venue: #f2a08a; }
+  :root:not([data-theme="light"]) .venue[data-venue="aaai"]    { --venue: #e2aed0; }
   :root:not([data-theme="light"]) .venue[data-venue="icml"]    { --venue: #9ad3a5; }
   :root:not([data-theme="light"]) .venue[data-venue="cvpr"]    { --venue: #9cbcf2; }
 }
@@ -620,7 +620,7 @@ img { max-width: 100%; }
   letter-spacing: -0.005em;
 }
 .pub-title a { color: var(--ink); text-decoration: none; }
-.pub-title a:hover { color: var(--accent); }
+.pub-title a:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
 .pub-authors {
   margin: 0 0 6px;
