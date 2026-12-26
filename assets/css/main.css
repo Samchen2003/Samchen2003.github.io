@@ -780,7 +780,7 @@ img { max-width: 100%; }
 .capy-heart {
   position: absolute;
   top: -10px;
-  color: var(--accent);
+  color: #8fb3ea;            /* same light Oxford-blue tint in both themes */
   font-size: 18px;
   pointer-events: none;
   animation: capy-heart 1.4s ease-out forwards;
